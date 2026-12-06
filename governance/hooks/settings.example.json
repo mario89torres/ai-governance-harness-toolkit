@@ -1,0 +1,28 @@
+{
+  "enabledMcpjsonServers": ["sqlite-ro"],
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/governance/hooks/guard-env-modes.js\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/governance/hooks/tsc-on-edit.js\"",
+            "timeout": 130
+          }
+        ]
+      }
+    ]
+  }
+}
